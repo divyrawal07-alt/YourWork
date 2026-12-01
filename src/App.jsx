@@ -4,6 +4,8 @@ import Header from './components/Header';
 import StatCards from './components/StatCards';
 import ProjectTable from './components/ProjectTable';
 import ProjectCard from './components/ProjectCard';
+import ProjectFormModal from './components/ProjectFormModal';
+import ConfirmDialog from './components/ConfirmDialog';
 import EmptyState from './components/EmptyState';
 import {
   selectFilteredAndSortedProjects,
@@ -41,6 +43,9 @@ export default function App() {
   const statusFilter = useSelector(selectStatusFilter);
 
   const [isLoading, setIsLoading] = useState(true);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingProject, setEditingProject] = useState(null);
+  const [deletingProject, setDeletingProject] = useState(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setIsLoading(false), 300);
@@ -50,9 +55,20 @@ export default function App() {
   const hasActiveFilters =
     searchQuery.trim() !== '' || statusFilter !== 'All';
 
-  const handleNewProject = () => {};
-  const handleEditProject = () => {};
-  const handleDeleteProject = () => {};
+  const handleNewProject = () => {
+    setEditingProject(null);
+    setIsFormOpen(true);
+  };
+
+  const handleEditProject = (project) => {
+    setEditingProject(project);
+    setIsFormOpen(true);
+  };
+
+  const handleCloseForm = () => {
+    setIsFormOpen(false);
+    setEditingProject(null);
+  };
 
   return (
     <div id="top" className="min-h-screen bg-canvas text-ink">
@@ -85,7 +101,7 @@ export default function App() {
                 projects={projects}
                 lastUpdatedId={lastUpdatedId}
                 onEdit={handleEditProject}
-                onDelete={handleDeleteProject}
+                onDelete={setDeletingProject}
               />
               <div className="grid grid-cols-1 gap-3 md:hidden">
                 {projects.map((project) => (
@@ -94,7 +110,7 @@ export default function App() {
                     project={project}
                     isHighlighted={project.id === lastUpdatedId}
                     onEdit={handleEditProject}
-                    onDelete={handleDeleteProject}
+                    onDelete={setDeletingProject}
                   />
                 ))}
               </div>
@@ -102,6 +118,17 @@ export default function App() {
           )}
         </section>
       </main>
+
+      <ProjectFormModal
+        isOpen={isFormOpen}
+        project={editingProject}
+        onClose={handleCloseForm}
+      />
+
+      <ConfirmDialog
+        project={deletingProject}
+        onClose={() => setDeletingProject(null)}
+      />
     </div>
   );
 }
