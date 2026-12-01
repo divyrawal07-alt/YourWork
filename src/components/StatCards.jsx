@@ -11,6 +11,11 @@ export default function StatCards() {
       accent: true,
     },
     {
+      label: 'Planning',
+      value: stats.planning,
+      accent: false,
+    },
+    {
       label: 'Active',
       value: stats.active,
       accent: false,
@@ -29,11 +34,13 @@ export default function StatCards() {
 
   return (
     <section aria-label="Project statistics">
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
         {cards.map((card) => (
           <div
             key={card.label}
-            className="rounded-card border border-line bg-surface p-4 sm:p-5"
+            className={`rounded-card border border-line bg-surface p-4 sm:p-5 ${
+              card.accent ? 'col-span-2 lg:col-span-1' : ''
+            }`}
           >
             <p className="text-xs font-medium uppercase tracking-wide text-muted">
               {card.label}

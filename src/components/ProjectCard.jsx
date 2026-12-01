@@ -34,7 +34,7 @@ export default function ProjectCard({
             type="button"
             onClick={() => onEdit(project)}
             aria-label={`Edit ${project.name}`}
-            className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-primary-border hover:bg-primary-soft hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-control border border-line bg-surface px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-primary-border hover:bg-primary-soft hover:text-primary-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Edit</span>
@@ -43,7 +43,7 @@ export default function ProjectCard({
             type="button"
             onClick={() => onDelete(project)}
             aria-label={`Delete ${project.name}`}
-            className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-2.5 py-1.5 text-xs font-medium text-muted transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-control border border-line bg-surface px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Delete</span>
