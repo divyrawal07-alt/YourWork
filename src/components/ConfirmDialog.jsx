@@ -15,12 +15,16 @@ export default function ConfirmDialog({ project, onClose }) {
     if (!isOpen) return;
 
     previousFocusRef.current = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const frame = window.requestAnimationFrame(() => {
       cancelButtonRef.current?.focus();
     });
 
     return () => {
       window.cancelAnimationFrame(frame);
+      document.body.style.overflow = previousOverflow;
       if (previousFocusRef.current instanceof HTMLElement) {
         previousFocusRef.current.focus();
       }

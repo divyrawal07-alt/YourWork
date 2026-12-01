@@ -17,7 +17,9 @@ export default function ProjectCard({
       }`}
     >
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-sm font-semibold text-ink">{project.name}</h3>
+        <h3 className="min-w-0 break-words text-sm font-semibold text-ink">
+          {project.name}
+        </h3>
         <StatusBadge status={project.status} />
       </div>
 

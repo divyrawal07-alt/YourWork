@@ -13,7 +13,7 @@ export default function Toast() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-4 right-4 z-40 flex w-[calc(100%-2rem)] max-w-sm items-center justify-between gap-3 rounded-card border border-primary-border bg-surface px-4 py-3 sm:w-auto"
+      className="fixed bottom-4 right-4 z-40 flex w-[calc(100%-2rem)] max-w-sm items-center justify-between gap-3 rounded-card border border-primary-border bg-surface px-4 py-3 shadow-sm sm:w-auto"
     >
       <div className="flex items-center gap-2.5">
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-text">

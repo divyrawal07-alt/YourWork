@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import { useDispatch } from 'react-redux';
 import { addProject, updateProject } from '../features/projects/projectsSlice';
 import { PROJECT_STATUSES } from '../data/mockProjects';
@@ -21,6 +21,9 @@ export default function ProjectFormModal({ isOpen, project, onClose }) {
     if (!isOpen) return;
 
     previousFocusRef.current = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     setName(project ? project.name : '');
     setStatus(project ? project.status : 'Planning');
     setError('');
@@ -32,6 +35,7 @@ export default function ProjectFormModal({ isOpen, project, onClose }) {
 
     return () => {
       window.cancelAnimationFrame(frame);
+      document.body.style.overflow = previousOverflow;
       if (previousFocusRef.current instanceof HTMLElement) {
         previousFocusRef.current.focus();
       }
@@ -120,7 +124,7 @@ export default function ProjectFormModal({ isOpen, project, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
-        className="w-full max-w-md rounded-card border border-line bg-surface p-6"
+        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-card border border-line bg-surface p-6"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -189,18 +193,24 @@ export default function ProjectFormModal({ isOpen, project, onClose }) {
             >
               Status
             </label>
-            <select
-              id="project-status-select"
-              value={status}
-              onChange={(event) => setStatus(event.target.value)}
-              className="mt-1.5 block w-full rounded-control border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
-            >
-              {PROJECT_STATUSES.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
+            <div className="relative mt-1.5">
+              <select
+                id="project-status-select"
+                value={status}
+                onChange={(event) => setStatus(event.target.value)}
+                className="block w-full cursor-pointer appearance-none rounded-control border border-line bg-surface py-2 pl-3 pr-9 text-sm text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
+              >
+                {PROJECT_STATUSES.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                aria-hidden="true"
+              />
+            </div>
           </div>
 
           <div className="flex items-center justify-end gap-2.5 border-t border-line pt-4">

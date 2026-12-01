@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpDown, Filter, Search, X } from 'lucide-react';
+import { ArrowUpDown, ChevronDown, Filter, Search, X } from 'lucide-react';
 import { useDispatch, useSelector } from 'react-redux';
 import { PROJECT_STATUSES } from '../data/mockProjects';
 import {
@@ -84,7 +84,7 @@ export default function SearchFilterBar() {
             id="status-filter"
             value={statusFilter}
             onChange={(event) => dispatch(setStatusFilter(event.target.value))}
-            className="block w-full rounded-control border border-line bg-surface py-2 pl-8 pr-8 text-sm text-ink focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 sm:w-40"
+            className="block w-full cursor-pointer appearance-none rounded-control border border-line bg-surface py-2 pl-8 pr-8 text-sm text-ink focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 sm:w-44"
           >
             <option value="All">All Statuses</option>
             {PROJECT_STATUSES.map((status) => (
@@ -93,6 +93,10 @@ export default function SearchFilterBar() {
               </option>
             ))}
           </select>
+          <ChevronDown
+            className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+            aria-hidden="true"
+          />
         </div>
 
         <div className="relative flex-1 sm:flex-none">
@@ -107,12 +111,16 @@ export default function SearchFilterBar() {
             id="sort-by"
             value={sortBy}
             onChange={(event) => dispatch(setSortBy(event.target.value))}
-            className="block w-full rounded-control border border-line bg-surface py-2 pl-8 pr-8 text-sm text-ink focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 sm:w-40"
+            className="block w-full cursor-pointer appearance-none rounded-control border border-line bg-surface py-2 pl-8 pr-8 text-sm text-ink focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 sm:w-44"
           >
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
             <option value="name">Name (A–Z)</option>
           </select>
+          <ChevronDown
+            className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+            aria-hidden="true"
+          />
         </div>
       </div>
     </div>

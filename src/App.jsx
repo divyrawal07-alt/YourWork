@@ -13,6 +13,7 @@ import { useProjectSocket } from './hooks/useProjectSocket';
 import {
   selectFilteredAndSortedProjects,
   selectLastUpdatedId,
+  selectProjects,
   selectSearchQuery,
   selectStatusFilter,
 } from './features/projects/selectors';
@@ -42,6 +43,7 @@ function ProjectListSkeleton() {
 export default function App() {
   useProjectSocket();
 
+  const allProjects = useSelector(selectProjects);
   const projects = useSelector(selectFilteredAndSortedProjects);
   const lastUpdatedId = useSelector(selectLastUpdatedId);
   const searchQuery = useSelector(selectSearchQuery);
@@ -94,6 +96,22 @@ export default function App() {
 
         <section aria-label="Project controls and list" className="space-y-4">
           <SearchFilterBar />
+
+          {!isLoading && (
+            <div className="flex items-center justify-between px-0.5 text-xs text-muted">
+              <span>
+                Showing{' '}
+                <strong className="font-medium text-ink">
+                  {projects.length}
+                </strong>{' '}
+                of{' '}
+                <strong className="font-medium text-ink">
+                  {allProjects.length}
+                </strong>{' '}
+                {allProjects.length === 1 ? 'project' : 'projects'}
+              </span>
+            </div>
+          )}
 
           {isLoading ? (
             <ProjectListSkeleton />

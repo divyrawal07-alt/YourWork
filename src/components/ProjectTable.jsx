@@ -59,7 +59,7 @@ export default function ProjectTable({
                   isHighlighted ? 'bg-primary-soft' : 'hover:bg-canvas/70'
                 }`}
               >
-                <td className="px-5 py-4 text-sm font-medium text-ink">
+                <td className="max-w-md break-words px-5 py-4 text-sm font-medium text-ink">
                   {project.name}
                 </td>
                 <td className="px-5 py-4">
