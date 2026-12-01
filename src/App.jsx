@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import Header from './components/Header';
 import StatCards from './components/StatCards';
+import SearchFilterBar from './components/SearchFilterBar';
 import ProjectTable from './components/ProjectTable';
 import ProjectCard from './components/ProjectCard';
 import ProjectFormModal from './components/ProjectFormModal';
@@ -87,7 +88,9 @@ export default function App() {
 
         <StatCards />
 
-        <section aria-label="Project list" className="space-y-4">
+        <section aria-label="Project controls and list" className="space-y-4">
+          <SearchFilterBar />
+
           {isLoading ? (
             <ProjectListSkeleton />
           ) : projects.length === 0 ? (
