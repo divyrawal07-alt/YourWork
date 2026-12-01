@@ -1,8 +1,106 @@
-export default function App() {
+import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
+import Header from './components/Header';
+import StatCards from './components/StatCards';
+import ProjectTable from './components/ProjectTable';
+import ProjectCard from './components/ProjectCard';
+import EmptyState from './components/EmptyState';
+import {
+  selectFilteredAndSortedProjects,
+  selectLastUpdatedId,
+  selectSearchQuery,
+  selectStatusFilter,
+} from './features/projects/selectors';
+
+function ProjectListSkeleton() {
   return (
-    <div className="min-h-screen bg-canvas text-ink">
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-        <h1 className="text-xl font-semibold text-ink">YourWork</h1>
+    <div
+      className="space-y-3 rounded-card border border-line bg-surface p-4 sm:p-5"
+      aria-busy="true"
+      aria-label="Loading projects"
+    >
+      {[1, 2, 3, 4, 5].map((item) => (
+        <div
+          key={item}
+          className="flex animate-pulse items-center justify-between gap-4 border-b border-line pb-3 last:border-b-0 last:pb-0"
+        >
+          <div className="h-4 w-48 rounded bg-line" />
+          <div className="h-5 w-20 rounded-full bg-line" />
+          <div className="hidden h-4 w-24 rounded bg-line sm:block" />
+          <div className="h-7 w-24 rounded-control bg-line" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function App() {
+  const projects = useSelector(selectFilteredAndSortedProjects);
+  const lastUpdatedId = useSelector(selectLastUpdatedId);
+  const searchQuery = useSelector(selectSearchQuery);
+  const statusFilter = useSelector(selectStatusFilter);
+
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIsLoading(false), 300);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const hasActiveFilters =
+    searchQuery.trim() !== '' || statusFilter !== 'All';
+
+  const handleNewProject = () => {};
+  const handleEditProject = () => {};
+  const handleDeleteProject = () => {};
+
+  return (
+    <div id="top" className="min-h-screen bg-canvas text-ink">
+      <Header onNewProject={handleNewProject} />
+
+      <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <div>
+          <h1 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+            Projects
+          </h1>
+          <p className="mt-1 text-sm text-muted">
+            Track project milestones, status changes, and delivery progress in
+            one place.
+          </p>
+        </div>
+
+        <StatCards />
+
+        <section aria-label="Project list" className="space-y-4">
+          {isLoading ? (
+            <ProjectListSkeleton />
+          ) : projects.length === 0 ? (
+            <EmptyState
+              hasActiveFilters={hasActiveFilters}
+              onNewProject={handleNewProject}
+            />
+          ) : (
+            <>
+              <ProjectTable
+                projects={projects}
+                lastUpdatedId={lastUpdatedId}
+                onEdit={handleEditProject}
+                onDelete={handleDeleteProject}
+              />
+              <div className="grid grid-cols-1 gap-3 md:hidden">
+                {projects.map((project) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    isHighlighted={project.id === lastUpdatedId}
+                    onEdit={handleEditProject}
+                    onDelete={handleDeleteProject}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+        </section>
       </main>
     </div>
   );
