@@ -8,6 +8,8 @@ import ProjectCard from './components/ProjectCard';
 import ProjectFormModal from './components/ProjectFormModal';
 import ConfirmDialog from './components/ConfirmDialog';
 import EmptyState from './components/EmptyState';
+import Toast from './components/Toast';
+import { useProjectSocket } from './hooks/useProjectSocket';
 import {
   selectFilteredAndSortedProjects,
   selectLastUpdatedId,
@@ -38,6 +40,8 @@ function ProjectListSkeleton() {
 }
 
 export default function App() {
+  useProjectSocket();
+
   const projects = useSelector(selectFilteredAndSortedProjects);
   const lastUpdatedId = useSelector(selectLastUpdatedId);
   const searchQuery = useSelector(selectSearchQuery);
@@ -132,6 +136,8 @@ export default function App() {
         project={deletingProject}
         onClose={() => setDeletingProject(null)}
       />
+
+      <Toast />
     </div>
   );
 }
